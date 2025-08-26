@@ -1,0 +1,13 @@
+const { ApolloServer } = require("apollo-server")
+const { typeDefs } = require("./schema/type-defs")
+const { resolvers } = require("./schema/resolvers")
+console.log("🚀 Starting Apollo Server...");
+
+const server = new ApolloServer({typeDefs , resolvers});
+server.listen().then( ({ url }) =>{
+
+    console.log(`Your API is running at: ${url}`);
+
+}).catch(err => {
+    console.error("❌ Error starting server:", err);
+  });
